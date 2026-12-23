@@ -3,32 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "postcss": "^8.3.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "scripts": {
-    "start": "npm run build:css && vite",
-    "build": "npm run build:css && vite build",
-    "build:css": "postcss src/assets/tailwind.css -o src/assets/main.css"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "start": "vite",
+    "build": "vite build"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
-    "autoprefixer": "^10.3.7",
-    "postcss-cli": "^9.0.1",
-    "tailwindcss": "^2.2.16",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.5"
   }
 }
