@@ -1,6 +1,6 @@
 # React Image Gallery
 
-Powered by CRA, I created a searchable image gallery using the Pixabay API. Styling was done using Tailwind. 
+Powered by Vite, I created a searchable image gallery using the Pixabay API. Styling was done using Tailwind. 
 
 Check out the demo here! -> [Image Gallery](https://nm-react-image-gallery.netlify.app/)
 
