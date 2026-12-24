@@ -40,3 +40,26 @@ test("shows the pictures of a search", async () => {
   await screen.findByText("Photo by Bob");
   expect(screen.queryByText("Photo by Ann")).toBeNull();
 });
+
+test("says so when Pixabay refuses the first request, and a second try works", async () => {
+  render(<App />);
+  requests[0].resolve(new Response("[ERROR 429] Too Many Requests", { status: 429 }));
+  await screen.findByText(/Could not load the images/);
+  expect(screen.queryByText("Loading...")).toBeNull();
+
+  search("dogs");
+  answer(requests[1], "Bob");
+  await screen.findByText("Photo by Bob");
+  expect(screen.queryByText(/Could not load the images/)).toBeNull();
+});
+
+test("takes the old pictures away when a later search fails", async () => {
+  render(<App />);
+  answer(requests[0], "Ann");
+  await screen.findByText("Photo by Ann");
+
+  search("cats");
+  requests[1].resolve(new Response("[ERROR 400] Invalid API key", { status: 400 }));
+  await screen.findByText(/Could not load the images/);
+  expect(screen.queryByText("Photo by Ann")).toBeNull();
+});
