@@ -9,6 +9,8 @@ function App() {
   const [search, setSearch] = useState({ term: "dogs" });
 
   useEffect(() => {
+    let isOutdated = false; // true once a newer search has started
+    setStatus("loading");
     fetch(
       `https://pixabay.com/api/?key=${import.meta.env.VITE_PIXABAY_API_KEY}&q=${encodeURIComponent(search.term)}&image_type=photo&pretty=true`
     )
@@ -17,13 +19,18 @@ function App() {
         return res.json();
       })
       .then((data) => {
+        if (isOutdated) return;
         setImages(data.hits);
         setStatus("done");
       })
       .catch((err) => {
+        if (isOutdated) return;
         console.log(err);
         setStatus("failed");
       });
+    return () => {
+      isOutdated = true;
+    };
   }, [search]);
 
   return (

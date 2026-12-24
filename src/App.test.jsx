@@ -73,3 +73,24 @@ test("takes the old pictures away when a later search fails", async () => {
   await screen.findByText(/Could not load the images/);
   expect(screen.queryByText("Photo by Ann")).toBeNull();
 });
+
+test("shows Loading... during a new search", async () => {
+  render(<App />);
+  answer(requests[0], "Ann");
+  await screen.findByText("Photo by Ann");
+
+  search("cats");
+  expect(screen.getByText("Loading...")).toBeTruthy();
+});
+
+test("ignores an older answer that comes in after a newer one", async () => {
+  render(<App />);
+  search("slow");
+  search("fast");
+  answer(requests[2], "Fast");
+  await screen.findByText("Photo by Fast");
+  answer(requests[1], "Slow");
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  expect(screen.getByText("Photo by Fast")).toBeTruthy();
+  expect(screen.queryByText("Photo by Slow")).toBeNull();
+});
