@@ -41,6 +41,16 @@ test("shows the pictures of a search", async () => {
   expect(screen.queryByText("Photo by Ann")).toBeNull();
 });
 
+test("sends the whole search text, special characters included", () => {
+  render(<App />);
+  for (const text of ["cats & dogs", "c#"]) {
+    search(text);
+    const { searchParams } = requests.at(-1).url;
+    expect(searchParams.get("q")).toBe(text);
+    expect(searchParams.get("image_type")).toBe("photo");
+  }
+});
+
 test("says so when Pixabay refuses the first request, and a second try works", async () => {
   render(<App />);
   requests[0].resolve(new Response("[ERROR 429] Too Many Requests", { status: 429 }));

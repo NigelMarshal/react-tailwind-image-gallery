@@ -10,7 +10,7 @@ function App() {
 
   useEffect(() => {
     fetch(
-      `https://pixabay.com/api/?key=${import.meta.env.VITE_PIXABAY_API_KEY}&q=${search.term}&image_type=photo&pretty=true`
+      `https://pixabay.com/api/?key=${import.meta.env.VITE_PIXABAY_API_KEY}&q=${encodeURIComponent(search.term)}&image_type=photo&pretty=true`
     )
       .then((res) => {
         if (!res.ok) throw new Error(`Pixabay answered ${res.status}`);
