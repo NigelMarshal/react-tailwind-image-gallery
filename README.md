@@ -13,4 +13,6 @@ run `npm install` for the dependencies
 
 create a file `.env` in that folder with your own [Pixabay API key](https://pixabay.com/api/docs/): `VITE_PIXABAY_API_KEY=your-key`
 
+(the key ends up in the built page, so anyone who visits a hosted copy can read it)
+
 and then `npm start` to boot up local server at http://localhost:5173

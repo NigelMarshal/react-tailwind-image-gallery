@@ -29,6 +29,10 @@ function App() {
   return (
     <div className="container mx-auto">
       <ImageSearch searchText={(text) => setSearch({ term: text })} />
+      <p className="text-center text-sm text-gray-600 mb-4">
+        Images from{" "}
+        <a href="https://pixabay.com/" className="text-indigo-700 underline">Pixabay</a>
+      </p>
       {status === "done" && images.length === 0 && <h1 className="text-5xl text-center mx-auto mt-32">
         No images found! :(
       </h1>}
