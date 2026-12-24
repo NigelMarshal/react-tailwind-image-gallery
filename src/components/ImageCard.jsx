@@ -1,7 +1,7 @@
 import React from "react";
 
 const ImageCard = ({ image }) => {
-  const tags = image.tags.split(",");
+  const tags = image.tags.split(",").map((tag) => tag.trim());
 
   return (
     <div className="rounded sm:max-w-sm overflow-hidden shadow-lg">

@@ -101,3 +101,9 @@ test("gives the search field a name and each picture its tags as alt text", asyn
   answer(requests[0], "Ann");
   expect(await screen.findByRole("img", { name: "dog, animal" })).toBeTruthy();
 });
+
+test("shows the tags without a space after the #", async () => {
+  render(<App />);
+  answer(requests[0], "Ann");
+  expect((await screen.findByText(/animal/)).textContent).toBe("#animal");
+});
