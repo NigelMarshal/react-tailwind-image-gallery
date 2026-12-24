@@ -16,3 +16,5 @@ create a file `.env` in that folder with your own [Pixabay API key](https://pixa
 (the key ends up in the built page, so anyone who visits a hosted copy can read it)
 
 and then `npm start` to boot up local server at http://localhost:5173
+
+`npm test` runs the tests (Node 22.12+)
