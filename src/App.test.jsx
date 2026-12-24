@@ -94,3 +94,10 @@ test("ignores an older answer that comes in after a newer one", async () => {
   expect(screen.getByText("Photo by Fast")).toBeTruthy();
   expect(screen.queryByText("Photo by Slow")).toBeNull();
 });
+
+test("gives the search field a name and each picture its tags as alt text", async () => {
+  render(<App />);
+  expect(screen.getByRole("textbox", { name: "Search images" })).toBeTruthy();
+  answer(requests[0], "Ann");
+  expect(await screen.findByRole("img", { name: "dog, animal" })).toBeTruthy();
+});
