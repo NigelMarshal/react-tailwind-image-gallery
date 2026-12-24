@@ -4,7 +4,7 @@ const ImageCard = ({ image }) => {
   const tags = image.tags.split(",");
 
   return (
-    <div className="rounded max-w-sm overflow-hidden shadow-lg">
+    <div className="rounded sm:max-w-sm overflow-hidden shadow-lg">
       <img src={image.webformatURL} alt="" className="w-full" />
       <div className="px-6 py-4">
         <div className="font-bold text-indigo-700 text-xl mb-2">
